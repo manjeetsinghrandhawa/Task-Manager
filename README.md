@@ -62,7 +62,7 @@ Create a .env file inside backend/:
 
 ```
 PORT=5000
-MONGO_URI=your_mongodb_connection
+MONGO_URL=your_mongodb_connection
 JWT_SECRET=your_jwt_secret
 ```
 

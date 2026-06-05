@@ -10,7 +10,6 @@ exports.signup = async (req, res) => {
       lastName,
       email,
       password,
-      role,
     } = req.body;
 
     // Validation
@@ -18,8 +17,7 @@ exports.signup = async (req, res) => {
       !firstName ||
       !lastName ||
       !email ||
-      !password ||
-      !role
+      !password
     ) {
       return res.status(400).json({
         success: false,
@@ -39,21 +37,6 @@ exports.signup = async (req, res) => {
       });
     }
 
-    // Check if Admin already exists
-    if (role === "Admin") {
-      const adminExists = await User.findOne({
-        role: "Admin",
-      });
-
-      if (adminExists) {
-        return res.status(400).json({
-          success: false,
-          message:
-            "Admin account already exists. Only one Admin is allowed.",
-        });
-      }
-    }
-
     // Hash Password
     const hashedPassword = await bcrypt.hash(
       password,
@@ -66,12 +49,12 @@ exports.signup = async (req, res) => {
       lastName,
       email,
       password: hashedPassword,
-      role,
+      role: "Employee",
     });
 
     return res.status(201).json({
       success: true,
-      message: `${role} account created successfully`,
+      message: `Employee account created successfully`,
       user: {
         id: user._id,
         firstName: user.firstName,

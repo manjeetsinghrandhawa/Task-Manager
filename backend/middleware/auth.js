@@ -1,11 +1,15 @@
 const jwt = require("jsonwebtoken");
+const User = require("./../User/user.model");
 
 exports.auth = async (req, res, next) => {
   try {
     const token =
-  req.body?.token ||
-  req.cookies?.token ||
-  req.header("Authorization")?.replace("Bearer ", "");
+      req.body?.token ||
+      req.cookies?.token ||
+      req.header("Authorization")?.replace(
+        "Bearer ",
+        ""
+      );
 
     if (!token) {
       return res.status(401).json({
@@ -14,13 +18,13 @@ exports.auth = async (req, res, next) => {
       });
     }
 
+    let decoded;
+
     try {
-      const decoded = jwt.verify(
+      decoded = jwt.verify(
         token,
         process.env.JWT_SECRET
       );
-
-      req.user = decoded;
     } catch (error) {
       return res.status(401).json({
         success: false,
@@ -28,11 +32,28 @@ exports.auth = async (req, res, next) => {
       });
     }
 
+    // Fetch latest user from DB
+    const user = await User.findById(
+      decoded.id
+    ).select("-password");
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "User no longer exists",
+      });
+    }
+
+    req.user = user;
+
     next();
   } catch (error) {
-    return res.status(401).json({
+    console.error(error);
+
+    return res.status(500).json({
       success: false,
-      message: "Something went wrong while validating token",
+      message:
+        "Something went wrong while validating token",
     });
   }
 };

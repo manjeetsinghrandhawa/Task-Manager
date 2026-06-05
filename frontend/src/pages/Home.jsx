@@ -7,13 +7,13 @@ function Home() {
       <Navbar />
 
       <main className="home">
-        <section className="hero">
+        <section className="hero hero--landing">
           <div className="hero-content">
-            <span className="hero-badge">Smart Team Management</span>
-            <h1>Turn task chaos into coordinated progress.</h1>
+            <span className="hero-tag">Ops-ready task control</span>
+            <h1>Plan the day. Ship the week.</h1>
             <p>
-              Assign work, track progress, and keep every employee aligned
-              with a focused dashboard built for fast-moving teams.
+              Give your team a crisp, modern workspace for assigning,
+              tracking, and completing every task without the chaos.
             </p>
 
             <div className="hero-actions">
@@ -21,84 +21,119 @@ function Home() {
                 to="/signup"
                 className="btn btn-primary"
               >
-                Create Account
+                Start now
               </Link>
               <Link
                 to="/login"
-                className="btn btn-ghost"
+                className="btn btn-outline"
               >
-                Login
+                Sign in
               </Link>
             </div>
 
-            <div className="hero-metrics">
-              <div>
-                <h4>Secure</h4>
-                <p>JWT access for Admins and Employees.</p>
+            <div className="hero-mini">
+              <div className="mini-card">
+                <span>Today</span>
+                <strong>14 tasks</strong>
+                <p>Across product and ops squads.</p>
               </div>
-              <div>
-                <h4>Clear</h4>
-                <p>See every task status at a glance.</p>
+              <div className="mini-card">
+                <span>On time</span>
+                <strong>92%</strong>
+                <p>Deadlines met this month.</p>
               </div>
-              <div>
-                <h4>Fast</h4>
-                <p>Assign tasks in seconds, not minutes.</p>
+              <div className="mini-card">
+                <span>Focus</span>
+                <strong>3 priorities</strong>
+                <p>Only what matters this week.</p>
               </div>
             </div>
           </div>
 
-          <div className="hero-cards">
-            <div className="info-card">
-              <h3>Admin Command Center</h3>
-              <p>
-                Create tasks, set due dates, and distribute work with
-                instant visibility across teams.
-              </p>
+          <div className="hero-visual">
+            <div className="visual-card main">
+              <div className="visual-header">
+                <span>Admin Board</span>
+                <span className="pill">Live</span>
+              </div>
+              <div className="visual-body">
+                <div className="visual-row">
+                  <span className="dot pending" />
+                  <div>
+                    <strong>Launch sprint brief</strong>
+                    <small>Due today · 3 owners</small>
+                  </div>
+                </div>
+                <div className="visual-row">
+                  <span className="dot in-progress" />
+                  <div>
+                    <strong>QA release build</strong>
+                    <small>In progress · 5 tasks</small>
+                  </div>
+                </div>
+                <div className="visual-row">
+                  <span className="dot completed" />
+                  <div>
+                    <strong>Ops handoff checklist</strong>
+                    <small>Completed · 2 hours ago</small>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="info-card highlight">
-              <h3>Employee Workspace</h3>
-              <p>
-                One dashboard for priorities, updates, and delivery
-                status.
-              </p>
+
+            <div className="visual-card secondary">
+              <h4>Employee Focus</h4>
+              <p>Clear priorities with zero ambiguity.</p>
+              <div className="progress">
+                <span>Progress</span>
+                <div className="bar">
+                  <span className="bar-fill" />
+                </div>
+              </div>
             </div>
-            <div className="info-card">
-              <h3>Live Progress</h3>
-              <p>
-                Keep momentum with real-time task tracking and updates.
-              </p>
-            </div>
+
+            <div className="visual-orbit" aria-hidden="true" />
           </div>
         </section>
 
-        <section className="feature-grid">
-          <article>
-            <span className="feature-label">Task Assignment</span>
-            <h3>Assign work with confidence.</h3>
+        <section className="trust-row">
+          <p>
+            Built for teams that move fast and still want visibility.
+          </p>
+          <div className="trust-tags">
+            <span>Operations</span>
+            <span>Product</span>
+            <span>Support</span>
+            <span>HR</span>
+          </div>
+        </section>
+
+        <section className="feature-grid feature-grid--landing">
+          <article className="feature-card">
+            <span className="feature-icon">01</span>
+            <h3>Assign with context.</h3>
             <p>
-              Set owners, timelines, and descriptions so everyone knows
-              what success looks like.
+              Add owners, timelines, and detail so handoffs never stall.
             </p>
           </article>
-          <article>
-            <span className="feature-label">Status Tracking</span>
-            <h3>Know what is done and what is next.</h3>
+          <article className="feature-card">
+            <span className="feature-icon">02</span>
+            <h3>Track every status.</h3>
             <p>
-              Move tasks from Pending to In Progress to Completed with
-              clear ownership.
+              Move work from Pending to In Progress to Completed with
+              clarity.
             </p>
           </article>
-          <article>
-            <span className="feature-label">Security</span>
-            <h3>Role-based access that scales.</h3>
+          <article className="feature-card">
+            <span className="feature-icon">03</span>
+            <h3>Protect the workflow.</h3>
             <p>
-              Built-in authentication keeps Admin and Employee workflows
-              clean and secure.
+              Role-based access keeps Admin and Employee actions secure.
             </p>
           </article>
         </section>
 
-        <section className="workflow">
+        <section className="workflow workflow--landing">
           <div className="workflow-heading">
             <h2>How it works</h2>
             <p>
@@ -126,6 +161,32 @@ function Home() {
               <span>04</span>
               <h4>Track Progress</h4>
               <p>Employees update status until completion.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="cta">
+          <div className="cta-card">
+            <div>
+              <h2>Bring clarity to every shift.</h2>
+              <p>
+                Give your team a single home for priorities, progress,
+                and accountability.
+              </p>
+            </div>
+            <div className="cta-actions">
+              <Link
+                to="/signup"
+                className="btn btn-primary"
+              >
+                Create account
+              </Link>
+              <Link
+                to="/login"
+                className="btn btn-outline"
+              >
+                Login
+              </Link>
             </div>
           </div>
         </section>

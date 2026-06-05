@@ -1,14 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Grotesk:wght@400;500;600&display=swap");
 
 :root {
-  --brand: #0d9488;
-  --brand-dark: #0f766e;
-  --ink: #1f2933;
-  --ink-muted: #53636f;
-  --bg: #f5f3ed;
-  --panel: #fdfcf9;
-  --line: #e4ddd3;
-  --shadow-soft: 0 30px 60px rgba(31, 41, 51, 0.08);
+  --brand: #0f6b61;
+  --brand-dark: #0a4b46;
+  --accent: #f2b35b;
+  --ink: #1f1a16;
+  --ink-muted: #5f5a52;
+  --bg: #f7f1e8;
+  --panel: #fffaf3;
+  --line: #e7dccb;
+  --shadow-soft: 0 30px 60px rgba(31, 26, 22, 0.1);
 
   --font-body: "Space Grotesk", "Segoe UI", sans-serif;
   --font-display: "Fraunces", "Georgia", serif;
@@ -22,8 +23,9 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background: radial-gradient(circle at top, #fff8ea, transparent 55%),
-    linear-gradient(135deg, #f5f3ed 0%, #f2efe7 55%, #ede7dd 100%);
+  background: radial-gradient(circle at 15% 10%, #fff4da, transparent 55%),
+    radial-gradient(circle at 80% -10%, rgba(242, 179, 91, 0.25), transparent 45%),
+    linear-gradient(140deg, #f7f1e8 0%, #f3eadc 52%, #efe3d2 100%);
   min-height: 100svh;
 }
 

@@ -101,17 +101,13 @@ function SignupForm() {
       </label>
 
       <label>
-        Role
-        <select
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
-          required
-        >
-          <option value="Admin">Admin</option>
-          <option value="Employee">Employee</option>
-        </select>
-      </label>
+  Role
+  <input
+    type="text"
+    value="Employee"
+    disabled
+  />
+</label>
 
       <button
         type="submit"

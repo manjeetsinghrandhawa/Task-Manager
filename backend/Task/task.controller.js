@@ -69,9 +69,7 @@ exports.assignTask = async (req, res) => {
 
 exports.getAllTasks = async (req, res) => {
   try {
-    const tasks = await Task.find({
-      assignedBy: req.user.id,
-    })
+    const tasks = await Task.find({})
       .populate(
         "assignedTo",
         "firstName lastName email"
